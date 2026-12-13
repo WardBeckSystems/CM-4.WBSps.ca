@@ -1,12 +1,17 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
-/** CM-4 GUITAR: the tuner (nearest note, cents), the cents history and the chord's shape */
+/**
+ * CM-4 GUITAR: the tuner (the nearest note and its cents), the history of the cents, and the shape of the chord.
+ *
+ * Why: one module, one repo (CM = Computer Module, software only). Used by: Scanalyzers.WBSps.ca/web/index.ts (the rack), where this repo is mounted as `CM-4.WBSps.ca/`.
+ */
 import type { Win } from '../../web/engine';
 import { noteName } from '../../web/glide';
 import { parseChord, voicings, windowStart, TUNING, STRING_NAMES, type Frets, type Voicing } from '../../web/chords.js';
 import { Z, LABEL, type G } from '../../web/kit';
 
+/** The tuner's reading: the note, its cents, and the open string (−1 when it is not an open string). */
 export interface Tune { note: string; cents: number; string: number }
-/** nearest note and cents; the string when the note is an open string's (E2 A2 D3 G3 B3 E4) */
+/** Gives the nearest note and its cents, and the string when the note is an open string (E2 A2 D3 G3 B3 E4); null for no pitch. Why: the screen, the tuner and the history show it. */
 export function tuning(hz: number): Tune | null {
   if (!(hz > 0)) return null;
   const m = 69 + 12 * Math.log2(hz / 440);
@@ -15,8 +20,9 @@ export function tuning(hz: number): Tune | null {
   return { note: noteName(r), cents: Math.round((m - r) * 100), string: TUNING.indexOf(r) };
 }
 
+/** The in-tune band, ±cents. Why: the cents show green inside it. */
 const IN_TUNE = 5;
-/** the cents of each step, ±50 across, the in-tune band down the middle */
+/** Draws the cents of each step (±50 across) with the in-tune band down the middle. Why: the history of CM-4. */
 export function drawCents(g: G, rows: Win[]): void {
   const { ctx, w, h } = g;
   const x = (c: number) => w / 2 + (c / Z.cents) * (w / 2 - 4);
@@ -39,7 +45,7 @@ export function drawCents(g: G, rows: Win[]): void {
   });
 }
 
-/** the tuner: the six strings (the one sounding lit), a cents scale and its needle */
+/** Draws the tuner: the six strings (the string that sounds is lit), a cents scale and its needle. Why: the tuner of CM-4. */
 export function drawTuner(g: G, t: Tune | null): void {
   const { ctx, w, h } = g;
   const sw = w / 6;
@@ -67,8 +73,9 @@ export function drawTuner(g: G, t: Tune | null): void {
   }
 }
 
+/** The easiest voicing of each chord name, kept. Why: voicings is costly, and a chord stays for many frames. */
 const SHAPES = new Map<string, Voicing | undefined>();
-/** the chord now as a guitar chord box: its easiest shape (AUDIO.GuitarChordTab's voicings) */
+/** Draws the chord now as a guitar chord box: its easiest shape (AUDIO.GuitarChordTab's voicings). Why: a guitarist can play along. */
 export function drawShape(g: G, chord: string | null): void {
   const { ctx, w, h } = g;
   const c = chord ? parseChord(chord.replace(/♯/g, '#').replace(/♭/g, 'b')) : null;
