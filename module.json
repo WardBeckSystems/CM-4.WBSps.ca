@@ -1,0 +1,22 @@
+{
+  "modules": [
+    {
+      "model": "CM-4",
+      "name": "Guitar",
+      "does": "A TUNER AND THE CHORD SHAPE",
+      "view": "scanalyzers",
+      "archive": null,
+      "from": null,
+      "core": { "repo": "WardBeckSystems/Scanalyzers.WBSps.ca", "path": "web/pitch.ts", "crate": null },
+      "engine": null,
+      "meter": "page",
+      "io": { "in": "audio", "out": "none" },
+      "guide": [
+        "SET your guitar sound into the meters.",
+        "PUSH one string, and let it ring.",
+        "TURN its peg until the cents read 0.",
+        "WATCH the marks turn green: in tune."
+      ]
+    }
+  ]
+}
