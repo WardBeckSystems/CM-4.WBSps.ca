@@ -12,7 +12,8 @@
       "meter": "page",
       "io": { "in": "audio", "out": "none" },
       "guide": [
-        "PUSH your guitar's input key, 1 to 4.",
+        "HOLD input key 1 to open the list.",
+        "PICK the input of your guitar.",
         "PUSH one string, and let it ring.",
         "TURN its peg until the cents read 0.",
         "WATCH the marks turn green: in tune."
