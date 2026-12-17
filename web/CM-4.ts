@@ -62,7 +62,8 @@ export function drawTuner(g: G, t: Tune | null): void {
   for (let c = -50; c <= 50; c += 10) {
     const big = c % 50 === 0 || c === 0;
     ctx.fillRect(x(c), y0, 1, big ? 8 : 5);
-    if (big) ctx.fillText(c > 0 ? `+${c}` : `${c}`, x(c), h - 2);
+    // The end figures stay inside the window.
+    if (big) { ctx.textAlign = c < 0 ? 'left' : c > 0 ? 'right' : 'center'; ctx.fillText(c > 0 ? `+${c}` : `${c}`, x(c) + Math.sign(c) * 4, h - 2); }
   }
   ctx.fillStyle = g.ok; ctx.globalAlpha = 0.3;
   ctx.fillRect(x(-IN_TUNE), y0, x(IN_TUNE) - x(-IN_TUNE), h - y0 - 12);
