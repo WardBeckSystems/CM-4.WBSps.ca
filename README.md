@@ -3,7 +3,7 @@
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
-| **CM-4 Guitar** | A TUNER AND THE CHORD SHAPE | [#scanalyzers](https://xtm.wbsps.ca/#scanalyzers) | new module | [web/pitch.ts](https://github.com/WardBeckSystems/Scanalyzers.WBSps.ca/blob/main/web/pitch.ts) |
+| **CM-4 Guitar** | A TUNER AND THE CHORD SHAPE | [#scanalyzers](https://xtm.wbsps.ca/#scanalyzers) | new module | [web/pitch.ts](https://github.com/WardBeckSystems/CM-1-Scanalyzers.WBSps.ca/blob/main/web/pitch.ts) |
 <!-- /made:top -->
 
 **CM-4 GUITAR**, a Code Module (software only) of the Ward-Beck XTM's SCANALYZERS bucket, 2 units wide: the nearest note and its cents: the six strings and a ±50 cent needle; the cents, green within ±5; the chord now as a chord box.
@@ -12,7 +12,7 @@ It listens to what the XTM meters: the sound card, a browser tab or a flow from 
 It works only while it is on the screen.
 
 To reuse it: the drawing is a plain function over a list of analysed windows. The analysis (`ScanEngine`) is in
-[Scanalyzers.WBSps.ca](https://github.com/WardBeckSystems/Scanalyzers.WBSps.ca) (`web/engine.ts`), so take that repo with its modules. `tuning()` gives the note, the cents and the string of any pitch in Hz, without the drawing.
+[Scanalyzers.WBSps.ca](https://github.com/WardBeckSystems/CM-1-Scanalyzers.WBSps.ca) (`web/engine.ts`), so take that repo with its modules. `tuning()` gives the note, the cents and the string of any pitch in Hz, without the drawing.
 
 ## Front
 
@@ -119,7 +119,7 @@ The tests and the procedure by hand: [TEST.md](TEST.md).
 |---|---|
 | `module.json` | the card of the module: its board, its steps and its README come from it |
 | `docs/example.ts` | the tuner's reading of a pitch |
-| `web/CM-4.ts` | the module's face and its drawing, mounted in [Scanalyzers.WBSps.ca](https://github.com/WardBeckSystems/Scanalyzers.WBSps.ca) as `CM-4.WBSps.ca/`; it draws from that bucket's shared engine (`Scanalyzers.WBSps.ca/web/`), which the bucket's view runs once for all its modules |
+| `web/CM-4.ts` | the module's face and its drawing, mounted in [Scanalyzers.WBSps.ca](https://github.com/WardBeckSystems/CM-1-Scanalyzers.WBSps.ca) as `CM-4.WBSps.ca/`; it draws from that bucket's shared engine (`Scanalyzers.WBSps.ca/web/`), which the bucket's view runs once for all its modules |
 
 See [TEST.md](TEST.md) for the test.
 
