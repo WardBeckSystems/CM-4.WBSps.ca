@@ -12,7 +12,7 @@
       "meter": "page",
       "io": { "in": "audio", "out": "none" },
       "guide": [
-        "SET your guitar sound into the meters.",
+        "PUSH your guitar's input key, 1 to 4.",
         "PUSH one string, and let it ring.",
         "TURN its peg until the cents read 0.",
         "WATCH the marks turn green: in tune."

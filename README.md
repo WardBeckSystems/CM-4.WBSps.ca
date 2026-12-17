@@ -39,7 +39,7 @@ Hold the model number CM-4 for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#scanalyzers](https://xtm.wbsps.ca/#scanalyzers).
 
-1. SET your guitar sound into the meters.
+1. PUSH your guitar's input key, 1 to 4.
 2. PUSH one string, and let it ring.
 3. TURN its peg until the cents read 0.
 4. WATCH the marks turn green: in tune.
