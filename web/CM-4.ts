@@ -4,7 +4,7 @@
  *
  * Why: one module, one repo (CM = Code Module, software only). Used by: Scanalyzers.WBSps.ca/web/index.ts (the rack), where this repo is mounted as `CM-4.WBSps.ca/`.
  */
-import type { Win } from '../../web/engine';
+import type { AnalysisWindow } from '../../web/engine';
 import { noteName } from '../../web/glide';
 import { parseChord, voicings, windowStart, TUNING, STRING_NAMES, type Frets, type Voicing } from '../../web/chords.js';
 import { Z, LABEL, type G } from '../../web/kit';
@@ -23,7 +23,7 @@ export function tuning(hz: number): Tune | null {
 /** The in-tune band, ±cents. Why: the cents show green inside it. */
 const IN_TUNE = 5;
 /** Draws the cents of each step (±50 across) with the in-tune band down the middle. Why: the history of CM-4. */
-export function drawCents(g: G, rows: Win[]): void {
+export function drawCents(g: G, rows: AnalysisWindow[]): void {
   const { ctx, w, h } = g;
   const x = (c: number) => w / 2 + (c / Z.cents) * (w / 2 - 4);
   ctx.fillStyle = g.ok; ctx.globalAlpha = 0.18;
@@ -36,7 +36,7 @@ export function drawCents(g: G, rows: Win[]): void {
   rows.forEach((r, k) => {
     const y = k * Z.row;
     if (y > h) return;
-    const t = tuning(r.hz);
+    const t = tuning(r.pitchHertz);
     if (!t) return;
     ctx.fillStyle = Math.abs(t.cents) <= IN_TUNE ? g.ok : g.mark;
     ctx.globalAlpha = t.string >= 0 || Math.abs(t.cents) <= IN_TUNE ? 1 : 0.45;
