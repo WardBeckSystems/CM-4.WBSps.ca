@@ -70,10 +70,10 @@ It runs in the page of the XTM: no engine in the Audio Tap, so no MXL flow of it
 
 | Export | File | What it is |
 |---|---|---|
-| `tuning(hz)` | [web/CM-4.ts](web/CM-4.ts) | Gives the nearest note and its cents, and the string when the note is an open string (E2 A2 D3 G3 B3 E4); null for no pitch. |
-| `drawCents(g, rows)` | [web/CM-4.ts](web/CM-4.ts) | Draws the cents of each step (±50 across) with the in-tune band down the middle. |
-| `drawTuner(g, t)` | [web/CM-4.ts](web/CM-4.ts) | Draws the tuner: the six strings (the string that sounds is lit), a cents scale and its needle. |
-| `drawShape(g, chord)` | [web/CM-4.ts](web/CM-4.ts) | Draws the chord now as a guitar chord box: its easiest shape (AUDIO.GuitarChordTab's voicings). |
+| `tuning(hertz)` | [web/CM-4.ts](web/CM-4.ts) | Gives the nearest note and its cents, and the string when the note is an open string (E2 A2 D3 G3 B3 E4); null for no pitch. |
+| `drawCents(surface, rows)` | [web/CM-4.ts](web/CM-4.ts) | Draws the cents of each step (±50 across) with the in-tune band down the middle. |
+| `drawTuner(surface, reading)` | [web/CM-4.ts](web/CM-4.ts) | Draws the tuner: the six strings (the string that sounds is lit), a cents scale and its needle. |
+| `drawShape(surface, chord)` | [web/CM-4.ts](web/CM-4.ts) | Draws the chord now as a guitar chord box: its easiest shape (AUDIO.GuitarChordTab's voicings). |
 <!-- /made:hooks -->
 
 ## Build with it
@@ -86,10 +86,10 @@ The example [docs/example.ts](docs/example.ts):
 import { autoCorrelate } from '../../web/pitch';
 import { tuning } from '../web/CM-4';
 
-const rate = 48000; // 111 Hz: an A string a little sharp
-const sound = Float32Array.from({ length: 4096 }, (_, i) => 0.3 * Math.sin((2 * Math.PI * 111 * i) / rate));
-const t = tuning(autoCorrelate(sound, rate)); // null when there is no pitch
-console.log(t?.note, t?.cents, 'cents, string', t?.string);
+const rate = 48000; // 111 hertz: an A string a little sharp
+const sound = Float32Array.from({ length: 4096 }, (_, sampleIndex) => 0.3 * Math.sin((2 * Math.PI * 111 * sampleIndex) / rate));
+const reading = tuning(autoCorrelate(sound, rate)); // null when there is no pitch
+console.log(reading?.note, reading?.cents, 'cents, string', reading?.string);
 ```
 
 Build and test:
