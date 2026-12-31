@@ -90,11 +90,7 @@ Hold the model number CM-4 for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#scanalyzers](https://xtm.wbsps.ca/#scanalyzers).
 
-1. HOLD input key 1 to open the list.
-2. PICK the input of your guitar.
-3. PUSH one string, and let it ring.
-4. TURN its peg until the cents read 0.
-5. WATCH the marks turn green: in tune.
+The steps of each job are in the [Manual](#manual).
 <!-- /made:use -->
 
 ## Controls
