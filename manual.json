@@ -1,0 +1,79 @@
+{
+  "modules": [
+    {
+      "model": "CM-4",
+      "name": "Guitar",
+      "purpose": "The CM-4 is a tuner for a guitar, with a box that shows how to play the present chord. Use it to tune before a show, or to play along with a song.",
+      "works": "The page finds the nearest note in the metered sound and how far away it is, in cents. A cent is 1/100 of the step between two keys. The tuner shows which of the six strings, E A D G B E, is nearest. The chord box shows the easiest shape for the chord that the CM-1 finds.",
+      "controls": [
+        {
+          "name": "Note screen",
+          "does": "Shows the nearest note and its distance in cents.",
+          "match": [
+            ".sz-screen"
+          ]
+        },
+        {
+          "name": "Tuner",
+          "does": "Shows the six strings and a needle from −50 to +50 cents. The nearest string is green within ±5 cents, else red.",
+          "match": [
+            "[data-sz-tuner]"
+          ]
+        },
+        {
+          "name": "Chord box",
+          "does": "Shows the strings, the frets and the fingers of the chord. A cross is a string that you do not play. A circle is an open string.",
+          "match": [
+            "[data-sz-shape]"
+          ]
+        },
+        {
+          "name": "Cents window",
+          "does": "Shows the distance from the note over time, green within ±5 cents. The newest sound is at the top. Turn the wheel, or move one finger, to go back up to five minutes. Hold Ctrl and turn the wheel to zoom. A double-click goes back to now. The zoom also changes the scale of the cents.",
+          "match": [
+            "[data-sz-hist=\"guitar\"]"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "tune a guitar",
+          "steps": [
+            "Hold the key of INPUT 1 and pick the guitar.",
+            "Play one string and let it sound.",
+            "Look at the Tuner to see which string it finds.",
+            "Turn the peg until the string is green.",
+            "Do the same for the other five strings."
+          ],
+          "result": "Each string is green, with the needle in the middle."
+        },
+        {
+          "title": "play along with a song",
+          "steps": [
+            "Hold the key of INPUT 1 and pick the song.",
+            "Look at the Chord box when the chord changes.",
+            "Put your fingers on the dots and do not play the crossed strings."
+          ],
+          "result": "You play the easiest shape of the chord that sounds."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The Tuner jumps between strings.",
+          "cause": "More than one string sounds.",
+          "remedy": "Stop the other strings with your hand and play one string."
+        },
+        {
+          "sign": "The Chord box shows no chord or no shape.",
+          "cause": "No clear chord sounds, or the box has no shape for it.",
+          "remedy": "Play all strings of the chord and let them sound."
+        },
+        {
+          "sign": "The screen does not react to a quiet sound.",
+          "cause": "The module takes a sound below about −50 dBFS as silence.",
+          "remedy": "Turn the source up at its fader or its own output."
+        }
+      ]
+    }
+  ]
+}

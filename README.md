@@ -14,6 +14,57 @@ It works only while it is on the screen.
 To reuse it: the drawing is a plain function over a list of analysed windows. The analysis (`ScanEngine`) is in
 [Scanalyzers.WBSps.ca](https://github.com/WardBeckSystems/CM-1-Scanalyzers.WBSps.ca) (`web/engine.ts`), so take that repo with its modules. `tuning()` gives the note, the cents and the string of any pitch in Hz, without the drawing.
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+### CM-4 Guitar
+
+#### What it is for
+
+The CM-4 is a tuner for a guitar, with a box that shows how to play the present chord. Use it to tune before a show, or to play along with a song.
+
+#### How it works
+
+The page finds the nearest note in the metered sound and how far away it is, in cents. A cent is 1/100 of the step between two keys. The tuner shows which of the six strings, E A D G B E, is nearest. The chord box shows the easiest shape for the chord that the CM-1 finds.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **Note screen** | Shows the nearest note and its distance in cents. |
+| 2 | **Tuner** | Shows the six strings and a needle from −50 to +50 cents. The nearest string is green within ±5 cents, else red. |
+| 3 | **Chord box** | Shows the strings, the frets and the fingers of the chord. A cross is a string that you do not play. A circle is an open string. |
+| 4 | **Cents window** | Shows the distance from the note over time, green within ±5 cents. The newest sound is at the top. Turn the wheel, or move one finger, to go back up to five minutes. Hold Ctrl and turn the wheel to zoom. A double-click goes back to now. The zoom also changes the scale of the cents. |
+
+#### How to tune a guitar
+
+1. Hold the key of INPUT 1 and pick the guitar.
+2. Play one string and let it sound.
+3. Look at the Tuner to see which string it finds.
+4. Turn the peg until the string is green.
+5. Do the same for the other five strings.
+
+**Result:** Each string is green, with the needle in the middle.
+
+#### How to play along with a song
+
+1. Hold the key of INPUT 1 and pick the song.
+2. Look at the Chord box when the chord changes.
+3. Put your fingers on the dots and do not play the crossed strings.
+
+**Result:** You play the easiest shape of the chord that sounds.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The Tuner jumps between strings. | More than one string sounds. | Stop the other strings with your hand and play one string. |
+| The Chord box shows no chord or no shape. | No clear chord sounds, or the box has no shape for it. | Play all strings of the chord and let them sound. |
+| The screen does not react to a quiet sound. | The module takes a sound below about −50 dBFS as silence. | Turn the source up at its fader or its own output. |
+<!-- /made:manual -->
+
 ## Front
 
 <!-- made:front -->
